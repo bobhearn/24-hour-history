@@ -154,3 +154,21 @@ SURF = {16: 'road', 17: 'track', 18: 'road', 19: 'road', 20: 'road', 21: 'road',
 for _i, _s in SURF.items():
     if not M[_i]["surface"]: M[_i]["surface"] = _s
 M[37]["note"] = "DUV has 144.894 km for this race"
+
+# DUV runner IDs (statistik.d-u-v.org), matched by the record mark or date of birth
+DUV = {
+    'hutchison': '1355553', 'schwam': '98822', 'trapp': '15137', 'medaglia': '232776', 'fitzgerald': '113470',
+    'paulcox': '187829', 'robinson': '67092', 'walker': '59635', 'lomsky': '1530', 'sidorenkova': '16171',
+    'berces': '5752', 'kudo': '34191', 'bereznowska': '438357', 'herron': '406224', 'nakata': '730597',
+    'webster': '1861608', 'ranson': '116696', 'inagaki': '5387', 'paltseva': '5528', 'esnaola': '44625',
+    'dahl': '363', 'young-s': '15329', 'brown-s': '5549', 'dinges': '7056', 'bauer': '197290', 'macklow': '59413',
+    'newton': '1386396', 'hayward': '792580', 'bentley': '279656', 'barner': '193809', 'zabalo': '104021',
+    'boussiquet': '5394', 'dowdle': '113464', 'gaudin': '78141', 'kouros': '17130 950127', 'sorokin': '439692',
+    'rudolf': '164148', 'visintini': '428888', 'ohler': '435981', 'brunner': '59644', 'cooper': '29138',
+    'kruglikov': '5490', 'delasheras': '198088', 'courtillon': '18101', 'mainix-c': '11359',
+    'vuillemenot': '12457', 'morel': '976048', 'oliver': '5136', 'fanshawe': '567584', 'miskin': '15056',
+    'pelander': '16842', 'stocker': '107789',
+}
+for _m in M:
+    if _m['a'] == 'cooper':
+        _m['note'] = 'DUV dates this race 17–18 Aug 1990'

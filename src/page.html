@@ -174,7 +174,7 @@ function athlete(id) {
   const sex = ms[0].sex;
   app.innerHTML = `<p class="crumb"><a href="#">Current records</a></p>
   <div class="head" style="--c:var(--${sex})"><h1>${esc(a.name)}</h1><div><div class="big">${held.length}</div><div class="who">current record${held.length === 1 ? '' : 's'}</div></div></div>
-  <p class="chips">${esc(a.nat)} · ${SEX[sex]}${born ? ` · Born ${esc(born)}` : ''}</p>
+  <p class="chips">${esc(a.nat)} · ${SEX[sex]}${born ? ` · Born ${esc(born)}` : ''} · ${a.duv ? a.duv.split(' ').map((x, i) => `<a href="https://statistik.d-u-v.org/getresultperson.php?runner=${encodeURIComponent(x)}" target="_blank" rel="noopener" style="color:var(--${sex})">${i ? 'DUV (second entry)' : 'DUV results'} ↗</a>`).join(' · ') : '<span class="mute">Not in the DUV database</span>'}</p>
   ${wrap(sex, 'Record marks', 'bold = current record', '<th>Dates</th><th>Records</th><th class="n">km</th><th class="n">mi</th><th class="n">Age</th><th>Place</th><th>Surface</th><th>Status</th>', rows)}${notesHtml()}`;
 }
 
