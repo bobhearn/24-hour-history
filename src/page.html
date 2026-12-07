@@ -65,6 +65,7 @@ table.rec{width:100%;border-collapse:collapse;font-size:14px}
 .rec tbody tr:nth-child(even) td{background:var(--stripe)}
 .rec .n,.rec thead tr:not(.ttl) th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rec .nw{white-space:nowrap}
+.rec td a.race{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:2px}.rec td a.race:hover{text-decoration-color:currentColor}
 .rec td.cat a{font-weight:700;color:var(--c);text-decoration:none}
 .rec tr.cur td{font-weight:600}
 .rec .mute,.mute{color:var(--mute)}
@@ -79,7 +80,7 @@ sup a{color:var(--c);text-decoration:none;font-weight:700}
 <footer class="wrap about" id="about">
 <h2>About these records</h2>
 <p>Age-group and world records are the marks in the International Association of Ultrarunners' (IAU) record tables, read from every copy of those tables archived on the Wayback Machine, from October 2010 to November 2026. Until 2016 IAU kept separate tables for road, track, and indoor; a mark from those years is included only if it was the best on any surface in at least one table. Marks IAU listed and later dropped are left out. Age groups are by age on the first day of the race.</p>
-<p>The world record progression before IAU's tables (marked <i>world best</i>) comes from the DUV ultramarathon statistics database, plus three early marks from Adrian Stott's history of the 24-hour records on iRunFar (2023). These are the best marks known at the time, not ratified records. Distances in miles are converted from kilometers. Surfaces come from IAU's tables, or from DUV where IAU gives none. Where IAU and DUV disagree on a date of birth or race date, the page uses DUV's.</p>
+<p>The world record progression before IAU's tables (marked <i>world best</i>) comes from the DUV ultramarathon statistics database, plus Charles Rowell's 1882 mark from Adrian Stott's history of the 24-hour records on iRunFar (2023). These are the best marks known at the time, not ratified records. Distances in miles are converted from kilometers. Each place links to the race's results on DUV where DUV has the race. Surfaces come from IAU's tables, or from DUV where IAU gives none. Where IAU and DUV disagree on a date of birth or race date, the page uses DUV's.</p>
 <p>Sources: <a href="https://iau-ultramarathon.org/iau-records.html">IAU records</a> · <a href="https://web.archive.org/web/2024*/iau-ultramarathon.org/iau-records.html">Wayback Machine</a> · <a href="https://statistik.d-u-v.org/">DUV statistics</a> · <a href="https://www.irunfar.com/history-and-evolution-of-the-24-hour-world-records">iRunFar</a>. <span id="upd"></span></p>
 </footer>
 
@@ -97,6 +98,7 @@ const label = (sex, c) => c === 'overall' ? 'World record' : `${sex}${c}`;
 const catName = (sex, c) => c === 'overall' ? `${SEX[sex]}: world record` : `${SEX[sex]} ${c}–${+c + 4}`;
 const prog = (sex, c) => M.filter(m => m.sex === sex && m.cats.includes(c)).sort((a, b) => a.start.localeCompare(b.start) || a.km - b.km);
 const cats = sex => ['overall', ...AG.filter(c => prog(sex, c).length)];
+const place = m => m.ev ? `<a class="race" href="https://statistik.d-u-v.org/getresultevent.php?event=${encodeURIComponent(m.ev)}" target="_blank" rel="noopener" title="Race results on DUV">${esc(m.place)}</a>` : esc(m.place);
 const ath = id => `<a href="#a-${esc(id)}">${esc(A[id].name)}</a>`;
 const st = (m, c) => m.st === 'WB' ? '<span class="st wb">world best</span>' : `<span class="st">IAU${c !== 'overall' && m.cats.includes('overall') ? '' : ''}</span>`;
 let noteList = [];
@@ -137,7 +139,7 @@ function home() {
   noteList = [];
   const table = sex => {
     const body = cats(sex).map(c => { const p = prog(sex, c), m = p[p.length - 1];
-      return `<tr><td class="cat"><a href="#${sex}-${c}" title="Record progression">${label(sex, c)}</a></td><td class="n">${fx(m.km)}</td><td class="n">${fx(m.mi)}</td><td>${ath(m.a)}${noteRef(m)}</td><td>${esc(A[m.a].nat)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.place)}</td><td class="nw">${esc(dates(m))}</td><td>${esc(m.surf)}</td></tr>`; }).join('');
+      return `<tr><td class="cat"><a href="#${sex}-${c}" title="Record progression">${label(sex, c)}</a></td><td class="n">${fx(m.km)}</td><td class="n">${fx(m.mi)}</td><td>${ath(m.a)}${noteRef(m)}</td><td>${esc(A[m.a].nat)}</td><td class="n">${m.age ?? ''}</td><td>${place(m)}</td><td class="nw">${esc(dates(m))}</td><td>${esc(m.surf)}</td></tr>`; }).join('');
     return wrap(sex, `24 hours ${SEX[sex]}`, 'Current IAU records', '<th>Category</th><th class="n">km</th><th class="n">mi</th><th>Athlete</th><th>Nat.</th><th class="n">Age</th><th>Place</th><th>Dates</th><th>Surface</th>', body);
   };
   app.innerHTML = `<h1>24-hour world and age-group records</h1>
@@ -154,7 +156,7 @@ function progression(sex, c) {
   const chips = cats(sex).map(k => k === c ? `<span class="on">${label(sex, k)}</span>` : `<a href="#${sex}-${k}">${label(sex, k)}</a>`).join(' · ');
   const rows = list.slice().reverse().map((m, i, arr) => { const prev = arr[i + 1];
     const imp = prev ? `+${fx(m.km - prev.km)} km · +${fx(m.mi - prev.mi)} mi` : '';
-    return `<tr class="${i ? '' : 'cur'}"><td class="nw">${esc(dates(m))}</td><td class="n">${fx(m.km)}</td><td class="n">${fx(m.mi)}</td><td class="n mute">${imp}</td><td>${ath(m.a)}${noteRef(m)}</td><td>${esc(A[m.a].nat)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.place)}</td><td>${esc(m.surf)}</td><td>${st(m, c)}</td></tr>`; }).join('');
+    return `<tr class="${i ? '' : 'cur'}"><td class="nw">${esc(dates(m))}</td><td class="n">${fx(m.km)}</td><td class="n">${fx(m.mi)}</td><td class="n mute">${imp}</td><td>${ath(m.a)}${noteRef(m)}</td><td>${esc(A[m.a].nat)}</td><td class="n">${m.age ?? ''}</td><td>${place(m)}</td><td>${esc(m.surf)}</td><td>${st(m, c)}</td></tr>`; }).join('');
   app.innerHTML = `<p class="crumb"><a href="#">Current records</a></p>
   <div class="head" style="--c:var(--${sex})"><h1>${esc(catName(sex, c))}</h1><div><div class="big">${fx(cur.km)} km<small>${fx(cur.mi)} mi</small></div><div class="who">${esc(A[cur.a].name)}, ${esc(dates(cur))}</div></div></div>
   <div class="chips" style="--c:var(--${sex})"><b>${SEX[sex]}</b>${chips}<span>·</span><a href="#${other}-${cats(other).includes(c) ? c : 'overall'}" style="color:var(--${other})">${SEX[other]}</a></div>
@@ -170,7 +172,7 @@ function athlete(id) {
   const held = ms.flatMap(m => m.cats.filter(c => { const p = prog(m.sex, c); return p[p.length - 1] === m; }));
   const rows = ms.map(m => { const cs = m.cats.map(c => { const p = prog(m.sex, c), now = p[p.length - 1] === m;
       return `<a href="#${m.sex}-${c}" style="color:var(--${m.sex});${now ? 'font-weight:700' : ''}">${c === 'overall' ? (m.st === 'WB' ? 'world best' : 'world record') : m.sex + c}</a>`; }).join(' ');
-    return `<tr><td class="nw">${esc(dates(m))}</td><td>${cs}</td><td class="n">${fx(m.km)}</td><td class="n">${fx(m.mi)}</td><td class="n">${m.age ?? ''}</td><td>${esc(m.place)}${noteRef(m)}</td><td>${esc(m.surf)}</td><td>${st(m)}</td></tr>`; }).join('');
+    return `<tr><td class="nw">${esc(dates(m))}</td><td>${cs}</td><td class="n">${fx(m.km)}</td><td class="n">${fx(m.mi)}</td><td class="n">${m.age ?? ''}</td><td>${place(m)}${noteRef(m)}</td><td>${esc(m.surf)}</td><td>${st(m)}</td></tr>`; }).join('');
   const born = a.dob ? (a.dob.length === 10 ? new Date(a.dob + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : a.dob) : '';
   const sex = ms[0].sex;
   app.innerHTML = `<p class="crumb"><a href="#">Current records</a></p>

@@ -19,8 +19,9 @@ Pushing to `main` rebuilds and publishes the page. To preview locally: `python s
   best on any surface in at least one table. Marks IAU listed and later dropped are left out.
 - Age groups are by age on the first day of the race.
 - The world record progression before IAU's tables (status `WB`, shown as "world best") comes from the DUV
-  ultramarathon statistics database, plus three early marks from Adrian Stott's history on iRunFar (2023). These are
+  ultramarathon statistics database, plus Charles Rowell's 1882 mark from Adrian Stott's history on iRunFar (2023). These are
   the best marks known at the time, not ratified records.
+- `EVENTS` in `data/marks.py` gives the DUV event of each mark's race; the page links the place to it. For a split, it is DUV's 24-hour split event.
 - Surfaces come from IAU's tables, or from DUV where IAU gives none.
 - Where IAU and DUV disagree on a date of birth or race date, we use DUV's.
 - IAU's tables show Sorokin's 2021 mark as 309.339 km; we use the race result, 309.399 km.

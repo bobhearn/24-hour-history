@@ -64,7 +64,7 @@ m('W', ['40'], 263.004, 'herron', '2024-11-30', 'Taipei, TPE')
 m('W', ['45'], 263.178, 'bereznowska', '2024-05-11', 'Pabianice, POL')
 m('W', ['55'], 214.586, 'paltseva', '2004-09-04', 'Yoshkar-Ola, RUS', 'road')
 m('W', ['55'], 217.811, 'esnaola', '2016-12-17', 'Barcelona, ESP')
-m('W', ['60'], 195.975, 'dahl', '2004-05-15', 'Hamburg, GER', 'road')
+m('W', ['60'], 195.975, 'dahl', '2004-05-22', 'Hamburg, GER', 'road')
 m('W', ['60'], 216.455, 'esnaola', '2022-09-17', 'Verona, ITA')
 m('W', ['65'], 176.519, 'dahl', '2009-06-20', 'Stadtoldendorf, GER', 'road')
 m('W', ['65'], 195.498, 'paltseva', '2015-04-11', 'Turin, ITA')
@@ -110,10 +110,10 @@ ath('stocker', 'Stöcker, Werner', 'GER', '1939-11-11')
 
 IRF = 'World best from iRunFar’s history of the 24-hour records (Adrian Stott, 2023); not in the DUV database'
 m('M', ['overall'], 241.402, 'rowell', '1882', 'New York, USA (first day of a six-day race)', 'indoor', WB, IRF)
-m('M', ['overall'], 245.113, 'newton', '1931', 'Hamilton, ON, CAN', 'indoor', WB, IRF)
+m('M', ['overall'], 245.113, 'newton', '1931-04-04', 'Hamilton, ON, CAN', 'track', WB, DUVN)
 m('M', ['overall'], 256.400, 'hayward', '1953-11-20', 'London (Motspur Park), GBR', 'track', WB, DUVN)
 m('M', ['overall'], 259.603, 'bentley', '1973-11-03', 'Walton-on-Thames, GBR', 'track', WB, DUVN)
-m('M', ['overall'], 261.204, 'barner', '1979', 'USA', '', WB, IRF)
+m('M', ['overall'], 261.204, 'barner', '1979-06-01', 'Huntington Beach, CA, USA', 'track', WB, DUVN)
 m('M', ['overall'], 261.672, 'zabalo', '1980-04-26', 'Toulouse, FRA', 'track', WB, DUVN)
 m('M', ['overall'], 264.108, 'boussiquet', '1980-10-11', 'Blackburn, GBR', 'track', WB, DUVN)
 m('M', ['overall'], 272.624, 'boussiquet', '1981-05-02', 'Lausanne, SUI', 'track', WB, DUVN)
@@ -173,3 +173,88 @@ DUV = {
 for _m in M:
     if _m['a'] == 'cooper':
         _m['note'] = 'IAU’s tables date this race September 1990; DUV has August'
+
+
+# DUV event (race results) for each mark, keyed by athlete and start date
+EVENTS = {
+    ('hutchison', '1971-08-27'): '68606',
+    ('schwam', '1979-08-17'): '74063',
+    ('trapp', '1980-02-29'): '81674',
+    ('medaglia', '1981-09-26'): '67104',
+    ('fitzgerald', '1982-05-22'): '49551',
+    ('paulcox', '1982-08-22'): '73130',
+    ('robinson', '1985-08-04'): '68896',
+    ('robinson', '1987-02-14'): '41098',
+    ('walker', '1987-05-23'): '72839',
+    ('walker', '1988-08-27'): '69923',
+    ('robinson', '1989-08-19'): '41125',
+    ('lomsky', '1993-05-01'): '6794',
+    ('sidorenkova', '1996-02-19'): '44130',
+    ('berces', '2002-09-21'): '5425',
+    ('kudo', '2009-12-12'): '3784',
+    ('kudo', '2011-12-10'): '12678',
+    ('bereznowska', '2017-07-01'): '34866',
+    ('herron', '2018-12-08'): '49359',
+    ('herron', '2019-10-26'): '52840',
+    ('nakata', '2023-12-02'): '97462',
+    ('webster', '2025-10-18'): '119448',
+    ('ranson', '2025-10-18'): '119984',
+    ('inagaki', '2010-01-30'): '4032',
+    ('herron', '2024-11-30'): '113821',
+    ('bereznowska', '2024-05-11'): '107395',
+    ('paltseva', '2004-09-04'): '4539',
+    ('esnaola', '2016-12-17'): '35179',
+    ('dahl', '2004-05-22'): '2557',
+    ('esnaola', '2022-09-17'): '82091',
+    ('dahl', '2009-06-20'): '1900',
+    ('paltseva', '2015-04-11'): '26912',
+    ('brown-s', '2019-06-22'): '53260',
+    ('dinges', '2015-04-25'): '23554',
+    ('dinges', '2017-04-29'): '37040',
+    ('bauer', '2019-08-25'): '51648',
+    ('bauer', '2023-12-16'): '98635',
+    ('brown-s', '2024-10-25'): '137825',
+    ('macklow', '2016-12-31'): '33541',
+    ('dinges', '2021-07-03'): '78330',
+    ('dinges', '2025-06-07'): '111819',
+    ('newton', '1931-04-04'): '70447',
+    ('hayward', '1953-11-20'): '32834',
+    ('bentley', '1973-11-03'): '49776',
+    ('barner', '1979-06-01'): '70539',
+    ('zabalo', '1980-04-26'): '70540',
+    ('boussiquet', '1980-10-11'): '49765',
+    ('boussiquet', '1981-05-02'): '49769',
+    ('dowdle', '1982-05-22'): '49551',
+    ('gaudin', '1982-11-13'): '2018',
+    ('kouros', '1984-11-07'): '67119',
+    ('kouros', '1985-09-27'): '67123',
+    ('kouros', '1996-04-13'): '41061',
+    ('kouros', '1997-10-04'): '14013',
+    ('sorokin', '2021-08-28'): '78491',
+    ('sorokin', '2022-09-17'): '82091',
+    ('rudolf', '2017-07-01'): '34866',
+    ('kouros', '2002-03-02'): '6132',
+    ('visintini', '2022-09-17'): '82091',
+    ('kouros', '2008-05-23'): '1851',
+    ('ohler', '2022-09-17'): '82091',
+    ('brunner', '2025-10-18'): '119984',
+    ('cooper', '1990-08-17'): '2065',
+    ('kruglikov', '2013-05-11'): '18832',
+    ('delasheras', '2022-09-17'): '82091',
+    ('courtillon', '1990-02-03'): '6878',
+    ('delasheras', '2025-10-18'): '119448',
+    ('mainix-c', '2004-10-16'): '21750',
+    ('courtillon', '1997-05-03'): '2570',
+    ('vuillemenot', '2016-10-21'): '33417',
+    ('morel', '2021-08-28'): '72213',
+    ('oliver', '2009-10-17'): '3574',
+    ('fanshawe', '2021-08-28'): '73714',
+    ('miskin', '2006-04-22'): '81018',
+    ('oliver', '2013-09-21'): '16340',
+    ('oliver', '2014-09-20'): '20822',
+    ('pelander', '2024-04-28'): '100778',
+    ('oliver', '2018-09-22'): '44830',
+    ('stocker', '2025-06-07'): '111819',
+}
+for _m in M:
+    _m["event"] = EVENTS.get((_m["a"], _m["start"]), "")
