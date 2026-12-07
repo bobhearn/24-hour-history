@@ -10,7 +10,7 @@ IAU = 'IAU tables'
 # ---------------- women ----------------
 ath('hutchison', 'Hutchison, Mavis', 'RSA', '1924-11-25')
 ath('schwam', 'Schwam, Marcy', 'USA', '1953-02-11')
-ath('trapp', 'Trapp, Sue Ellen', 'USA', '1946-03-03')
+ath('trapp', 'Trapp, Sue Ellen', 'USA', '1946-04-03')
 ath('medaglia', 'Medaglia, Sue', 'USA', '1935')
 ath('fitzgerald', 'Fitzgerald, Lynn', 'GBR', '1947')
 ath('paulcox', 'Paul-Cox, Rosalind', 'GBR', '1959')
@@ -26,7 +26,7 @@ ath('nakata', 'Nakata, Miho', 'JPN', '1989-04-24')
 ath('webster', 'Webster, Sarah', 'GBR', '1979-04-25')
 ath('ranson', 'Ranson, Holly', 'AUS', '1988-11-19')
 ath('inagaki', 'Inagaki, Sumie', 'JPN', '1966-04-06')
-ath('paltseva', 'Paltseva, Rimma', 'RUS', '1948-10-14')
+ath('paltseva', 'Paltseva, Rimma', 'RUS', '1948-10-10')
 ath('esnaola', 'Esnaola Agesta, Eva', 'ESP', '1960-11-23')
 ath('dahl', 'Dahl, Marianne', 'GER', '1943-10-29')
 ath('young-s', 'Young, Shirley', 'AUS', '1929-12-24')
@@ -81,10 +81,10 @@ m('W', ['85'], 103.434, 'dinges', '2025-06-07', 'Gotha, GER')
 
 # ---------------- men ----------------
 ath('rowell', 'Rowell, Charles', 'GBR', '')
-ath('newton', 'Newton, Arthur', 'RSA', '1883')
+ath('newton', 'Newton, Arthur', 'RSA', '1883-05-20')
 ath('hayward', 'Hayward, Wally', 'RSA', '1908-07-10')
 ath('bentley', 'Bentley, Ron', 'GBR', '1930')
-ath('barner', 'Barner, Park', 'USA', '')
+ath('barner', 'Barner, Park', 'USA', '1944-01-13')
 ath('zabalo', 'Zabalo, Ramon', 'FRA', '1947-11-18')
 ath('boussiquet', 'Boussiquet, Jean-Gilles', 'FRA', '1944-07-26')
 ath('dowdle', 'Dowdle, Dave', 'GBR', '1954')
@@ -94,13 +94,13 @@ ath('sorokin', 'Sorokin, Aleksandr', 'LTU', '1981-09-30')
 ath('rudolf', 'Rudolf, Tamas', 'HUN', '1979-12-12')
 ath('visintini', 'Visintini, Marco', 'ITA', '1976-09-15')
 ath('ohler', 'Ohler, Michael', 'GER', '1969-07-02')
-ath('brunner', 'Brunner, Radek', 'CZE', '1974-05-12')
+ath('brunner', 'Brunner, Radek', 'CZE', '1974-12-05')
 ath('cooper', 'Cooper, Dave', 'GBR', '1934-10-14')
 ath('kruglikov', 'Kruglikov, Anatoliy', 'RUS', '1957-10-09')
 ath('delasheras', 'de las Heras, Nicolás', 'ESP', '1964-12-26')
 ath('courtillon', 'Courtillon, Max', 'FRA', '1927-01-11')
 ath('mainix-c', 'Mainix, Christian', 'FRA', '1939-04-19')
-ath('vuillemenot', 'Vuillemenot, Roland', 'FRA', '1946-01-28')
+ath('vuillemenot', 'Vuillemenot, Roland', 'FRA', '1946-08-21')
 ath('morel', 'Morel, Michel', 'FRA', '1950-11-04')
 ath('oliver', 'Oliver, Geoffrey', 'GBR', '1933-08-08')
 ath('fanshawe', 'Fanshawe, John', 'GBR', '1946-01-29')
@@ -131,7 +131,7 @@ m('M', ['45'], 288.437, 'visintini', '2022-09-17', 'Verona, ITA')
 m('M', ['50'], 266.596, 'kouros', '2008-05-23', 'Rønne, DEN', 'road')
 m('M', ['50'], 267.782, 'ohler', '2022-09-17', 'Verona, ITA')
 m('M', ['50'], 271.182, 'brunner', '2025-10-18', 'Albi, FRA')
-m('M', ['55'], 250.067, 'cooper', '1990-09-17', 'Elze, GER', 'road')
+m('M', ['55'], 250.067, 'cooper', '1990-08-17', 'Elze, GER', 'road')
 m('M', ['55'], 257.040, 'kruglikov', '2013-05-11', 'Steenbergen, NED', 'road')
 m('M', ['55'], 261.649, 'delasheras', '2022-09-17', 'Verona, ITA')
 m('M', ['60'], 240.790, 'courtillon', '1990-02-03', 'Milton Keynes, GBR', 'indoor')
@@ -155,6 +155,7 @@ for _i, _s in SURF.items():
     if not M[_i]["surface"]: M[_i]["surface"] = _s
 M[37]["note"] = "DUV has 144.894 km for this race"
 
+# Where IAU's tables and DUV disagree on a date of birth or race date, we use DUV's.
 # DUV runner IDs (statistik.d-u-v.org), matched by the record mark or date of birth
 DUV = {
     'hutchison': '1355553', 'schwam': '98822', 'trapp': '15137', 'medaglia': '232776', 'fitzgerald': '113470',
@@ -171,4 +172,4 @@ DUV = {
 }
 for _m in M:
     if _m['a'] == 'cooper':
-        _m['note'] = 'DUV dates this race 17–18 Aug 1990'
+        _m['note'] = 'IAU’s tables date this race September 1990; DUV has August'

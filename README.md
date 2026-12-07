@@ -22,6 +22,7 @@ Pushing to `main` rebuilds and publishes the page. To preview locally: `python s
   ultramarathon statistics database, plus three early marks from Adrian Stott's history on iRunFar (2023). These are
   the best marks known at the time, not ratified records.
 - Surfaces come from IAU's tables, or from DUV where IAU gives none.
+- Where IAU and DUV disagree on a date of birth or race date, we use DUV's.
 - IAU's tables show Sorokin's 2021 mark as 309.339 km; we use the race result, 309.399 km.
 
 ## Weekly check
