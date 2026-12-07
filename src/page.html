@@ -100,7 +100,7 @@ const cats = sex => ['overall', ...AG.filter(c => prog(sex, c).length)];
 const ath = id => `<a href="#a-${esc(id)}">${esc(A[id].name)}</a>`;
 const st = (m, c) => m.st === 'WB' ? '<span class="st wb">world best</span>' : `<span class="st">IAU${c !== 'overall' && m.cats.includes('overall') ? '' : ''}</span>`;
 let noteList = [];
-const noteRef = m => { if (!m.note) return ''; noteList.push(m.note); return `<sup><a href="#" title="${esc(m.note)}" onclick="return false">${noteList.length}</a></sup>`; };
+const noteRef = m => { if (!m.note) return ''; let k = noteList.indexOf(m.note); if (k < 0) k = noteList.push(m.note) - 1; return `<sup><a href="#" title="${esc(m.note)}" onclick="return false">${k + 1}</a></sup>`; };
 const notesHtml = () => noteList.length ? `<ol class="notes">${noteList.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '';
 const wrap = (sex, title, note, head, body) => `<div class="scroll"><table class="rec" style="--t:var(--${sex}t);--c:var(--${sex})"><thead><tr class="ttl"><th colspan="20"><span>${title}</span><small>${note}</small></th></tr><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 

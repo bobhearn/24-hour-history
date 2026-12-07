@@ -109,7 +109,7 @@ ath('pelander', 'Pelander, Bo', 'SWE', '1943-06-06')
 ath('stocker', 'Stöcker, Werner', 'GER', '1939-11-11')
 
 IRF = 'World best from iRunFar’s history of the 24-hour records (Adrian Stott, 2023); not in the DUV database'
-m('M', ['overall'], 241.402, 'rowell', '1882', 'New York, USA', 'indoor', WB, IRF + '. 150 miles, the first 24 hours of a six-day race')
+m('M', ['overall'], 241.402, 'rowell', '1882', 'New York, USA (first day of a six-day race)', 'indoor', WB, IRF)
 m('M', ['overall'], 245.113, 'newton', '1931', 'Hamilton, ON, CAN', 'indoor', WB, IRF)
 m('M', ['overall'], 256.400, 'hayward', '1953-11-20', 'London (Motspur Park), GBR', 'track', WB, DUVN)
 m('M', ['overall'], 259.603, 'bentley', '1973-11-03', 'Walton-on-Thames, GBR', 'track', WB, DUVN)
