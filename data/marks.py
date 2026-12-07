@@ -75,7 +75,7 @@ m('W', ['75'], 123.543, 'dinges', '2017-04-29', 'Iserlohn, GER')
 m('W', ['75'], 130.676, 'bauer', '2019-08-25', 'Bottrop, GER')
 m('W', ['75'], 133.282, 'bauer', '2023-12-16', 'Barcelona, ESP')
 m('W', ['75'], 145.551, 'brown-s', '2024-10-25', 'Brugg, SUI')
-m('W', ['80'], 91.233, 'macklow', '2016-12-28', 'Phoenix, AZ, USA', '', 'IAU', 'Split in a 48-hour race')
+m('W', ['80'], 91.233, 'macklow', '2016-12-31', 'Phoenix, AZ, USA', '', 'IAU', 'Split in a 48-hour race')
 m('W', ['80'], 131.574, 'dinges', '2021-07-03', 'Bad Blumau, AUT')
 m('W', ['85'], 103.434, 'dinges', '2025-06-07', 'Gotha, GER')
 
