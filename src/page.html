@@ -141,6 +141,14 @@ function chart(id, series) {
   });
 }
 const fig = (id) => `<div class="fig"><svg id="${id}" role="img" aria-label="Step chart of the record in kilometers by year"></svg><div class="ctip" hidden></div></div>`;
+// put the label where the line can't be: a rising record line leaves the lower right and upper left of any point empty
+const placeTip = (tip, px, y, W, rising) => {
+  const w = tip.offsetWidth, h = tip.offsetHeight, g = 12;
+  const opts = rising ? [[px + g, y + g], [px - g - w, y - g - h], [px + g, y - g - h], [px - g - w, y + g]]
+                      : [[px + g, y - g - h], [px - g - w, y + g], [px + g, y + g], [px - g - w, y - g - h]];
+  const [l, t] = opts.find(([l, t]) => l >= 0 && l + w <= W && t >= -20) || opts[0];
+  tip.style.left = Math.min(Math.max(l, 0), W - w) + 'px'; tip.style.top = t + 'px';
+};
 function hover(e) {
   const s = e.currentTarget, tip = s.parentNode.querySelector('.ctip'), hl = s.querySelector('.hl'), r = e.target.closest && e.target.closest('rect.hit');
   document.querySelectorAll('.rec tr.hov').forEach(t => t.classList.remove('hov'));
@@ -151,8 +159,7 @@ function hover(e) {
   tip.innerHTML = `<b>${esc(A[m.a].name)}</b><br>${fx(m.km)} km · ${fx(m.mi)} mi<br><span>${esc(dates(m))}</span>`;
   tip.hidden = false;
   const box = s.getBoundingClientRect(), px = e.clientX - box.left;
-  tip.style.left = Math.min(Math.max(px - tip.offsetWidth / 2, 0), box.width - tip.offsetWidth) + 'px';
-  tip.style.top = Math.max(y - tip.offsetHeight - 14, 0) + 'px';
+  placeTip(tip, px, y, box.width, true);
 }
 function unhover(e) { document.querySelectorAll('.rec tr.hov').forEach(t => t.classList.remove('hov')); const s = e.currentTarget; s.parentNode.querySelector('.ctip').hidden = true; s.querySelector('.hl')?.setAttribute('d', ''); }
 const ro = new ResizeObserver(() => draws.forEach(f => f())); ro.observe(app);
